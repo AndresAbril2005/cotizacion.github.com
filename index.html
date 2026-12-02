@@ -91,21 +91,47 @@ transition:opacity .2s ease-out,transform .25s ease-out;z-index:6;max-width:calc
 .toast button{border:0;background:transparent;color:#6cb2ff;font-weight:600;padding:6px 8px;border-radius:8px}
 
 /* Móvil */
+.ml{display:none}
 @media(max-width:640px){
+body{padding-left:8px;padding-right:8px}
 .paper:not(.pdf) .banner{grid-template-columns:1fr}
-.paper:not(.pdf) .br{align-items:flex-start;text-align:left}
+.paper:not(.pdf) .bl{padding:22px 22px 14px}
+.paper:not(.pdf) .btl{font-size:2rem}
+.paper:not(.pdf) .br{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start;text-align:left;padding:14px 22px 18px}
+.paper:not(.pdf) .br>:nth-child(1){grid-area:1/1}.paper:not(.pdf) .br>:nth-child(2){grid-area:2/1}
+.paper:not(.pdf) .br>:nth-child(3){grid-area:1/2}.paper:not(.pdf) .br>:nth-child(4){grid-area:2/2;margin-top:6px}
 .paper:not(.pdf) .br .bi{text-align:left;margin-left:-8px}
-.paper:not(.pdf) .ct{grid-template-columns:96px 1fr}
+.paper:not(.pdf) .bnum{font-size:1.9rem}
+.paper:not(.pdf) .br .cap{margin-top:0!important}
+.paper:not(.pdf) .pad{padding:20px 14px 24px}
+.paper:not(.pdf) h2{margin:24px 4px 10px}
+.paper:not(.pdf) .ct{grid-template-columns:1fr}
+.paper:not(.pdf) .ct .w{grid-column:auto}
+.paper:not(.pdf) .ct .lb{padding:9px 14px 3px;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:#6b7a90}
+.paper:not(.pdf) .ct .lb:not(:first-child){border-top:0}
 .paper:not(.pdf) .hr{display:none}
 .paper:not(.pdf) .tbl{border:0;border-radius:0;overflow:visible}
-.paper:not(.pdf) .row{grid-template-columns:34px 78px 1fr 40px;grid-template-areas:"n d d x" "n q u u" "n t t t";border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:6px 6px 6px 0;background:#fff}
+.paper:not(.pdf) .row{grid-template-columns:84px 1fr 1fr;grid-template-areas:"n n x" "d d d" "lq lu lt" "q u t";gap:4px 8px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:8px 10px 12px;background:#fff;align-items:center}
 .paper:not(.pdf) .row:nth-child(even){background:#fff}
-.paper:not(.pdf) .row .n{grid-area:n}.paper:not(.pdf) .row .d{grid-area:d;background:var(--stripe)}
-.paper:not(.pdf) .row .q{grid-area:q;background:var(--stripe)}.paper:not(.pdf) .row .u{grid-area:u;background:var(--stripe)}
-.paper:not(.pdf) .row .x{grid-area:x}.paper:not(.pdf) .row .tot{grid-area:t;padding:4px 12px 6px}
-.paper:not(.pdf) .row .tot::before{content:"Total ítem · ";font-weight:500;color:#6b7a90}
-.paper:not(.pdf) .sig{gap:16px}
-.btn:not(.p){flex:0 0 auto;padding:0 16px}
+.paper:not(.pdf) .row .n{grid-area:n;text-align:left;padding:0 4px;font-weight:700;color:var(--navy);font-size:.9rem}
+.paper:not(.pdf) .row .n::before{content:"Ítem "}
+.paper:not(.pdf) .row .x{grid-area:x;justify-self:end;margin-right:-4px}
+.paper:not(.pdf) .row .d{grid-area:d;margin-top:2px}
+.paper:not(.pdf) .row .ml{display:block;font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6b7a90;padding:8px 4px 0}
+.paper:not(.pdf) .row .lq{grid-area:lq}.paper:not(.pdf) .row .lu{grid-area:lu}.paper:not(.pdf) .row .lt{grid-area:lt}
+.paper:not(.pdf) .row .d,.paper:not(.pdf) .row .q,.paper:not(.pdf) .row .u{background:var(--stripe);min-height:46px}
+.paper:not(.pdf) .row .q{grid-area:q;text-align:left}.paper:not(.pdf) .row .u{grid-area:u;text-align:left}
+.paper:not(.pdf) .row .tot{grid-area:t;text-align:left;padding:11px 4px;color:var(--navy)}
+.paper:not(.pdf) .add{display:block;width:100%;margin:2px 0 0;padding:14px;border:1.5px dashed #b7c4d8;border-radius:14px;text-align:center}
+.paper:not(.pdf) .sum{margin-top:22px;max-width:none}
+.paper:not(.pdf) .sr:not(.t){flex-wrap:wrap;padding:0}
+.paper:not(.pdf) .sr:not(.t) .f{flex:1 1 100%;min-height:38px;font-size:.74rem}
+.paper:not(.pdf) .sr:not(.t) .f.b{font-size:1.1rem;text-align:left;background:var(--stripe);margin-top:2px}
+.paper:not(.pdf) .sr.t{margin-top:10px;min-height:56px}
+.paper:not(.pdf) .sr.t .f.b{flex:0 0 150px}
+.paper:not(.pdf) .sig{grid-template-columns:1fr;gap:6px;margin-top:30px}
+.paper:not(.pdf) .sig .ln{margin-top:34px}
+.btn:not(.p){flex:0 0 auto;padding:0 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -193,7 +219,7 @@ function render(){
     r.innerHTML='<div class="n"></div><textarea class="f d" rows="1" data-f="d" placeholder="Descripción del trabajo o producto" aria-label="Descripción"></textarea>'+
     '<input class="f q r" data-f="q" inputmode="decimal" placeholder="Unid." aria-label="Unidades">'+
     '<input class="f u r" data-f="u" inputmode="decimal" placeholder="Valor unit." aria-label="Valor unitario">'+
-    '<div class="tot"></div><button class="x no-pdf" type="button" aria-label="Quitar ítem">×</button>';
+    '<span class="ml lq">Unidades</span><span class="ml lu">Valor unit.</span><span class="ml lt">Total</span><div class="tot"></div><button class="x no-pdf" type="button" aria-label="Quitar ítem">×</button>';
     r.querySelector('.n').textContent=i+1;r.querySelector('.d').value=it.d;r.querySelector('.q').value=it.q;r.querySelector('.u').value=it.u;L.append(r);
   });
   grow();calc();
